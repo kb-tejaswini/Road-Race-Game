@@ -3393,8 +3393,8 @@ $('#muteBtn').onclick=()=>{AudioSys.init();save.sound=!save.sound;persist();Audi
 
 /* ================= input ================= */
 const KEYS={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down'};
-const K2={ArrowLeft:[0,'left'],ArrowRight:[0,'right'],ArrowUp:[0,'up'],ArrowDown:[0,'down'],Period:[0,'punch'],ShiftRight:[0,'punch'],Slash:[0,'kick'],Enter:[0,'kick'],NumpadEnter:[0,'kick'],
- KeyA:[1,'left'],KeyD:[1,'right'],KeyW:[1,'up'],KeyS:[1,'down'],KeyZ:[1,'punch'],Space:[1,'punch'],KeyX:[1,'kick']};
+const K2={KeyA:[0,'left'],KeyD:[0,'right'],KeyW:[0,'up'],KeyS:[0,'down'],KeyZ:[0,'punch'],Space:[0,'punch'],KeyX:[0,'kick'],
+ ArrowLeft:[1,'left'],ArrowRight:[1,'right'],ArrowUp:[1,'up'],ArrowDown:[1,'down'],Period:[1,'punch'],ShiftRight:[1,'punch'],Slash:[1,'kick'],Enter:[1,'kick'],NumpadEnter:[1,'kick']};
 addEventListener('keydown',e=>{
  if(e.target&&e.target.tagName==='INPUT'){if(e.code==='Enter')e.target.blur();return;}
  if(TWO&&mode==='race'&&K2[e.code]){e.preventDefault();const[pi,act]=K2[e.code];if(act==='punch'||act==='kick'){if(!e.repeat&&!paused){const prev=curPI;usePlayer(pi);playerAttack(act);usePlayer(prev);}}else{PL[pi].input[act]=true;if(pi===curPI)input[act]=true;}return;}
